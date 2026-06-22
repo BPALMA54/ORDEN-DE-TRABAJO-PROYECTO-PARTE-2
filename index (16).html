@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto Parte 2 — Intervención Psicosocial · UPS</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fa;--surface:#ffffff;--surface2:#f0f2f8;--surface3:#e8ebf5;
+  --accent:#1A4E8F;--accent2:#1A7A52;--accent3:#B87A1A;--danger:#C0392B;--purple:#5B3E8F;
+  --text:#1a1d2e;--muted:#6b7280;--border:#d1d5e8;--r:12px;--r-sm:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:300;background:#1A4E8F;border-bottom:3px solid #153f74;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:56px;}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;color:white;}
+.nav-logo span{color:#7EC8E3;}
+.nav-badge{background:white;color:#1A4E8F;font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:20px;font-family:'Syne',sans-serif;letter-spacing:0.04em;}
+.nav-right{font-size:0.7rem;color:rgba(255,255,255,0.65);}
+
+/* HERO */
+.hero{position:relative;z-index:1;padding:3.5rem 2rem 2.5rem;text-align:center;max-width:760px;margin:0 auto;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(26,78,143,0.08);border:1px solid rgba(26,78,143,0.2);color:var(--accent);font-size:0.7rem;font-weight:600;padding:5px 14px;border-radius:20px;margin-bottom:1.5rem;letter-spacing:0.06em;text-transform:uppercase;}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(1.9rem,5vw,3rem);font-weight:800;line-height:1.06;letter-spacing:-0.03em;margin-bottom:1rem;color:var(--text);}
+.hero h1 em{font-style:normal;color:var(--accent);}
+.hero p{color:var(--muted);font-size:0.92rem;line-height:1.75;margin-bottom:2rem;max-width:560px;margin-left:auto;margin-right:auto;}
+.hero-steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;}
+.hero-step{display:flex;align-items:center;gap:6px;background:white;border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:0.74rem;color:var(--muted);}
+.hero-step .sn{font-family:'Syne',sans-serif;font-weight:800;color:var(--accent);font-size:0.85rem;}
+
+/* STEPPER */
+.stepper{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;padding:0 1.5rem 2rem;max-width:920px;margin:0 auto;overflow-x:auto;background:white;border-bottom:1px solid var(--border);}
+.step-node{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;min-width:60px;}
+.step-circle{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:var(--surface2);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:0.75rem;color:var(--muted);transition:all 0.3s;flex-shrink:0;}
+.step-circle.active{border-color:var(--accent);background:var(--accent);color:white;}
+.step-circle.done{border-color:var(--accent2);background:var(--accent2);color:white;}
+.step-label{font-size:0.58rem;color:var(--muted);text-align:center;max-width:65px;line-height:1.3;transition:color 0.3s;}
+.step-label.active{color:var(--accent);font-weight:700;}
+.step-label.done{color:var(--accent2);}
+.step-line{flex:1;height:2px;background:var(--border);margin-bottom:18px;min-width:10px;transition:background 0.3s;}
+.step-line.done{background:var(--accent2);}
+
+/* PAGES */
+.page{display:none;position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 1.5rem 4rem;}
+.page.active{display:block;animation:fadeUp 0.32s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* CARD */
+.card{background:white;border:1px solid var(--border);border-radius:var(--r);padding:1.75rem;margin-bottom:1.25rem;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.card-header{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.card-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.ci-blue{background:rgba(26,78,143,0.1);}
+.ci-teal{background:rgba(26,122,82,0.1);}
+.ci-amber{background:rgba(184,122,26,0.1);}
+.ci-red{background:rgba(192,57,43,0.1);}
+.ci-purple{background:rgba(91,62,143,0.1);}
+.ci-green{background:rgba(26,122,82,0.1);}
+.card-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--text);}
+.card-sub{font-size:0.77rem;color:var(--muted);}
+
+/* FORM */
+.field{margin-bottom:1.1rem;}
+.field label{display:block;font-size:0.74rem;font-weight:700;color:var(--text);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;}
+.field input,.field textarea,.field select{width:100%;padding:10px 13px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r-sm);color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;resize:none;}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);background:white;}
+.field input::placeholder,.field textarea::placeholder{color:#aab0c0;}
+.field-hint{font-size:0.71rem;color:var(--muted);margin-top:5px;line-height:1.5;}
+.char-count{font-size:0.69rem;color:var(--muted);text-align:right;margin-top:3px;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* TAGS */
+.tags-wrap{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px;}
+.tag-opt{padding:6px 13px;border-radius:6px;border:1.5px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;font-size:0.77rem;font-weight:500;transition:all 0.18s;user-select:none;}
+.tag-opt:hover{border-color:var(--accent);color:var(--accent);background:rgba(26,78,143,0.05);}
+.tag-opt.sel-blue{border-color:var(--accent);background:rgba(26,78,143,0.08);color:var(--accent);font-weight:600;}
+.tag-opt.sel-teal{border-color:var(--accent2);background:rgba(26,122,82,0.08);color:var(--accent2);font-weight:600;}
+.tag-opt.sel-amber{border-color:var(--accent3);background:rgba(184,122,26,0.08);color:var(--accent3);font-weight:600;}
+.tag-opt.sel-purple{border-color:var(--purple);background:rgba(91,62,143,0.08);color:var(--purple);font-weight:600;}
+
+/* INFO BOX */
+.info-box{border-radius:0 var(--r-sm) var(--r-sm) 0;padding:0.875rem 1.1rem;margin-bottom:1.1rem;font-size:0.83rem;line-height:1.65;}
+.ib-blue{background:rgba(26,78,143,0.05);border-left:3px solid var(--accent);color:#2a3a6e;}
+.ib-teal{background:rgba(26,122,82,0.05);border-left:3px solid var(--accent2);color:#1a4e36;}
+.ib-amber{background:rgba(184,122,26,0.06);border-left:3px solid var(--accent3);color:#6b4a10;}
+.ib-purple{background:rgba(91,62,143,0.05);border-left:3px solid var(--purple);color:#3e2a6e;}
+.ib-green{background:rgba(26,122,82,0.05);border-left:3px solid var(--accent2);color:#1a4e36;}
+
+/* SECTION DIVIDER */
+.sec-div{display:flex;align-items:center;gap:12px;margin:1.5rem 0 1rem;}
+.sec-div span{font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);white-space:nowrap;}
+.sec-div::before,.sec-div::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* PROG */
+.prog-wrap{background:white;border:1px solid var(--border);border-radius:8px;padding:7px 14px;display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;box-shadow:0 1px 3px rgba(0,0,0,0.05);}
+.prog-track{flex:1;height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width 0.5s ease;}
+.prog-text{font-size:0.76rem;color:var(--muted);white-space:nowrap;}
+
+/* BTNS */
+.btn-row{display:flex;gap:10px;justify-content:flex-end;margin-top:1.5rem;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:var(--r-sm);font-weight:600;font-size:0.87rem;cursor:pointer;border:none;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.btn-primary{background:var(--accent);color:white;}
+.btn-primary:hover{background:#153f74;transform:translateY(-1px);}
+.btn-outline{background:white;color:var(--text);border:1.5px solid var(--border);}
+.btn-outline:hover{background:var(--surface2);border-color:var(--accent);}
+.btn-success{background:var(--accent2);color:white;}
+.btn-success:hover{background:#155e40;transform:translateY(-1px);}
+.btn-danger{background:var(--danger);color:white;}
+
+/* SESSION CARDS */
+.session-block{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:1.25rem;margin-bottom:1rem;}
+.session-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.session-num{font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;color:var(--accent);}
+
+/* MEMBER ROWS */
+.member-row{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:1rem;margin-bottom:8px;}
+.member-num{font-family:'Syne',sans-serif;font-weight:700;color:var(--accent);font-size:0.8rem;margin-bottom:8px;}
+
+.res-header{background:var(--accent);border-radius:var(--r);padding:2rem;text-align:center;margin-bottom:1.5rem;}
+.res-header h2{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:white;margin-bottom:0.3rem;}
+.res-header p{color:rgba(255,255,255,0.8);font-size:0.83rem;}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem;}
+.res-item{background:white;border:1px solid var(--border);border-radius:var(--r-sm);padding:0.875rem;}
+.res-item .rl{font-size:0.66rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:4px;}
+.res-item .rv{font-size:0.85rem;color:var(--text);line-height:1.5;}
+.res-full{background:white;border:1px solid var(--border);border-radius:var(--r-sm);padding:0.875rem;margin-bottom:8px;}
+.res-full .rl{font-size:0.66rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:5px;}
+.res-full .rv{font-size:0.85rem;color:var(--text);line-height:1.6;white-space:pre-wrap;word-break:break-word;}
+
+/* DERECHO ROWS */
+.derecho-row{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:1rem;margin-bottom:8px;}
+.derecho-idx{font-family:'Syne',sans-serif;font-weight:700;color:var(--accent2);font-size:0.8rem;margin-bottom:8px;}
+
+/* STARS */
+.stars-wrap{display:flex;gap:5px;margin-top:4px;}
+.star{font-size:1.4rem;cursor:pointer;opacity:0.25;transition:all 0.15s;user-select:none;color:var(--accent3);}
+.star.lit{opacity:1;}
+.star:hover{transform:scale(1.15);}
+
+/* MEMBER ROWS */
+.member-row{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:1rem;margin-bottom:8px;}
+.member-num{font-family:'Syne',sans-serif;font-weight:700;color:var(--accent);font-size:0.8rem;margin-bottom:8px;}
+
+footer{position:relative;z-index:1;border-top:3px solid var(--accent);background:var(--accent);padding:1.25rem 2rem;text-align:center;color:rgba(255,255,255,0.7);font-size:0.71rem;}
+@media(max-width:600px){nav{padding:0 1rem;}.nav-right{display:none;}.res-grid{grid-template-columns:1fr;}.field-row{grid-template-columns:1fr;}.hero h1{font-size:1.75rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">🌱 <span>Psico</span>Interviene <span class="nav-badge">PARTE 2</span></div>
+  <div class="nav-right">Msc. Bryan Palma · Modelos y Técnicas · UPS</div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow">📋 Proyecto grupal — Parte 2 · Intervención en comunidad</div>
+    <h1>Registro de<br><em>Intervención Psicosocial</em></h1>
+    <p>Registren aquí todo el trabajo de intervención realizado en la comunidad: derechos identificados, sesiones de psicoeducación, dinámicas, evidencias y evaluación del impacto.</p>
+    <div class="hero-steps">
+      <div class="hero-step"><span class="sn">1</span>Grupo</div>
+      <div class="hero-step"><span class="sn">2</span>Derechos</div>
+      <div class="hero-step"><span class="sn">3</span>Plan</div>
+      <div class="hero-step"><span class="sn">4</span>Sesiones</div>
+      <div class="hero-step"><span class="sn">5</span>Activación</div>
+      <div class="hero-step"><span class="sn">6</span>Evaluación</div>
+      <div class="hero-step"><span class="sn">7</span>Autoevaluación</div>
+    </div>
+    <button class="btn btn-primary" onclick="startApp()" style="margin:0 auto;display:flex;">Comenzar registro →</button>
+  </div>
+</div>
+
+<!-- STEPPER -->
+<div class="stepper" id="stepper" style="display:none;">
+  <div class="step-node"><div class="step-circle" id="sc-1">1</div><div class="step-label" id="sl-1">Grupo</div></div>
+  <div class="step-line" id="sline-1"></div>
+  <div class="step-node"><div class="step-circle" id="sc-2">2</div><div class="step-label" id="sl-2">Derechos</div></div>
+  <div class="step-line" id="sline-2"></div>
+  <div class="step-node"><div class="step-circle" id="sc-3">3</div><div class="step-label" id="sl-3">Plan</div></div>
+  <div class="step-line" id="sline-3"></div>
+  <div class="step-node"><div class="step-circle" id="sc-4">4</div><div class="step-label" id="sl-4">Sesiones</div></div>
+  <div class="step-line" id="sline-4"></div>
+  <div class="step-node"><div class="step-circle" id="sc-5">5</div><div class="step-label" id="sl-5">Activación</div></div>
+  <div class="step-line" id="sline-5"></div>
+  <div class="step-node"><div class="step-circle" id="sc-6">6</div><div class="step-label" id="sl-6">Evaluación</div></div>
+  <div class="step-line" id="sline-6"></div>
+  <div class="step-node"><div class="step-circle" id="sc-7">7</div><div class="step-label" id="sl-7">Autoevaluación</div></div>
+</div>
+
+<!-- ══ PASO 1: GRUPO ══ -->
+<div id="page-s1" class="page">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:14%"></div></div><span class="prog-text">Paso 1 de 7</span></div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon ci-blue">👥</div><div><div class="card-title">Datos del grupo</div><div class="card-sub">Información general del equipo y su comunidad de la Parte 1</div></div></div>
+    <div class="info-box ib-blue">📌 Completen todos los campos. Esta información aparecerá en el encabezado del reporte final y en el PDF de entrega.</div>
+
+    <div class="field-row">
+      <div class="field"><label>Número de grupo</label><input type="text" id="g-numero" placeholder="Ej: Grupo 4" maxlength="20"></div>
+      <div class="field"><label>Modelo de intervención asignado</label><input type="text" id="g-modelo" placeholder="Ej: Modelo Ecológico — Bronfenbrenner" maxlength="80"></div>
+    </div>
+    <div class="field"><label>Comunidad trabajada (Parte 1)</label><input type="text" id="g-comunidad" placeholder="Ej: Barrio Bastión Popular, Bloque 6 — Guayaquil" maxlength="100"></div>
+
+    <div class="sec-div"><span>Integrantes del grupo</span></div>
+    <div class="info-box ib-blue">Registren el nombre completo de cada integrante. Mínimo 3, máximo 6.</div>
+    <div id="members-wrap"></div>
+    <button class="btn btn-outline" onclick="addMember()" style="margin-top:4px;font-size:0.8rem;padding:7px 14px;">+ Agregar integrante</button>
+
+    <div class="btn-row"><button class="btn btn-primary" onclick="goStep(2)">Siguiente → Derechos identificados</button></div>
+  </div>
+</div>
+
+<!-- ══ PASO 2: DERECHOS ══ -->
+<div id="page-s2" class="page">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:28%"></div></div><span class="prog-text">Paso 2 de 7</span></div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon ci-purple">⚖️</div><div><div class="card-title">Derechos identificados en la comunidad</div><div class="card-sub">¿Qué derechos están siendo vulnerados? ¿Cuál es la evidencia?</div></div></div>
+    <div class="info-box ib-purple">🔑 Basándose en el diagnóstico de la Parte 1, identifiquen los derechos humanos que la comunidad tiene vulnerados. Por cada derecho deben explicar la evidencia concreta que encontraron en campo y el artículo legal que lo respalda. Esto será la base de sus sesiones de empoderamiento.</div>
+
+    <div class="field">
+      <label>Seleccionen los derechos vulnerados que identificaron</label>
+      <div style="font-size:0.68rem;color:var(--accent);font-weight:700;margin:6px 0 4px;text-transform:uppercase;letter-spacing:0.06em;">🔵 1ª Generación — Civil y Político</div>
+      <div class="tags-wrap" style="margin-bottom:10px;">
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Derecho a la vida</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Integridad personal</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Libertad y seguridad</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Acceso a la justicia</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Derecho a la identidad</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">No discriminación</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Participación ciudadana</div>
+      </div>
+      <div style="font-size:0.68rem;color:var(--accent2);font-weight:700;margin:6px 0 4px;text-transform:uppercase;letter-spacing:0.06em;">🟢 2ª Generación — Económico, Social y Cultural</div>
+      <div class="tags-wrap" style="margin-bottom:10px;">
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Derecho a la salud</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Salud mental</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Derecho a la educación</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Trabajo digno</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Vivienda digna</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Seguridad social</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Alimentación</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Protección de la niñez</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Agua y servicios básicos</div>
+      </div>
+      <div style="font-size:0.68rem;color:var(--accent3);font-weight:700;margin:6px 0 4px;text-transform:uppercase;letter-spacing:0.06em;">🟡 3ª Generación — Colectivo</div>
+      <div class="tags-wrap">
+        <div class="tag-opt" onclick="selTag(this,'sel-amber')">Derecho a la paz</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-amber')">Desarrollo comunitario</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-amber')">Medio ambiente sano</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-amber')">Autodeterminación</div>
+      </div>
+    </div>
+
+    <div class="sec-div"><span>Detalle por derecho (mínimo 2)</span></div>
+    <div class="info-box ib-purple">Para cada derecho seleccionado, completen un bloque con: evidencia de campo, artículo legal y cómo planean abordarlo en sus sesiones.</div>
+    <div id="derechos-wrap"></div>
+    <button class="btn btn-outline" onclick="addDerecho()" style="margin-top:4px;font-size:0.8rem;padding:7px 14px;">+ Agregar derecho</button>
+
+    <div class="btn-row"><button class="btn btn-outline" onclick="goStep(1)">← Atrás</button><button class="btn btn-primary" onclick="goStep(3)">Siguiente → Plan de intervención</button></div>
+  </div>
+</div>
+
+<!-- ══ PASO 3: PLAN ══ -->
+<div id="page-s3" class="page">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:42%"></div></div><span class="prog-text">Paso 3 de 7</span></div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon ci-amber">📋</div><div><div class="card-title">Plan de intervención / psicoeducación</div><div class="card-sub">¿Qué van a hacer, con quién, cuándo y cómo?</div></div></div>
+    <div class="info-box ib-amber">🎯 Este plan debe estar elaborado ANTES de la primera sesión. Es la hoja de ruta de su intervención comunitaria. Incluye también sus materiales de capacitación y dinámica planificada.</div>
+
+    <div class="field"><label>Tema central de la intervención / psicoeducación</label><input type="text" id="p-tema" placeholder="Ej: Derechos de la mujer y rutas de protección ante la violencia intrafamiliar" maxlength="120"></div>
+    <div class="field"><label>Población objetivo específica</label><input type="text" id="p-poblacion" placeholder="Ej: Mujeres adultas del sector entre 20 y 50 años, madres de familia" maxlength="100"></div>
+    <div class="field-row">
+      <div class="field"><label>Número estimado de participantes</label><input type="text" id="p-participantes" placeholder="Ej: 20 personas" maxlength="30"></div>
+      <div class="field"><label>Duración de cada sesión</label><input type="text" id="p-duracion" placeholder="Ej: 90 minutos" maxlength="30"></div>
+    </div>
+    <div class="field"><label>Objetivo general de la intervención</label><textarea id="p-objetivo" rows="2" placeholder="Ej: Empoderar a las mujeres del sector en el conocimiento de sus derechos y las rutas institucionales de protección disponibles en el Ecuador..."></textarea><div class="char-count" id="cc-p-objetivo">0 / 220</div></div>
+    <div class="field"><label>Metodología general</label>
+      <div class="tags-wrap" id="metodologia-tags">
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Psicoeducación expositiva</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Círculo de diálogo</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Taller participativo</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Teatro del oprimido</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Grupo focal</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Visita domiciliaria</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Mapeo comunitario</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Charla informativa</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Actividad lúdica</div>
+      </div>
+    </div>
+
+    <div class="sec-div"><span>Diapositivas de capacitación</span></div>
+    <div class="info-box ib-amber">📊 Suban el link de sus diapositivas de Google Slides o PowerPoint en Drive. Las diapositivas deben estar preparadas antes de la sesión — no el día de. Deben incluir: título, derechos abordados, contenido, actividades y fuentes.</div>
+    <div class="field"><label>Link de las diapositivas (Google Slides / Drive)</label><input type="url" id="p-slides" placeholder="https://docs.google.com/presentation/d/..."></div>
+    <div class="field"><label>Estructura de la presentación (describe brevemente cada sección)</label><textarea id="p-slides-desc" rows="3" placeholder="Ej: Slide 1-2: Bienvenida y presentación del equipo. Slide 3-5: ¿Qué son los derechos humanos? Slide 6-9: Derechos vulnerados en su comunidad. Slide 10-12: Rutas de protección y dónde acudir. Slide 13: Dinámica de cierre..."></textarea><div class="char-count" id="cc-p-slides-desc">0 / 300</div></div>
+
+    <div class="sec-div"><span>Dinámica de apertura o cierre</span></div>
+    <div class="info-box ib-amber">🎮 Toda buena sesión de psicoeducación necesita al menos una dinámica que active la participación. Describan la que planean usar.</div>
+    <div class="field"><label>Nombre de la dinámica</label><input type="text" id="p-dinamica-nombre" placeholder="Ej: La telaraña de los derechos · El semáforo de la violencia · Mi historia en tarjetas" maxlength="80"></div>
+    <div class="field"><label>Objetivo de la dinámica</label><input type="text" id="p-dinamica-objetivo" placeholder="Ej: Activar el conocimiento previo sobre derechos y generar confianza grupal" maxlength="120"></div>
+    <div class="field"><label>Materiales necesarios</label><input type="text" id="p-dinamica-materiales" placeholder="Ej: Ovillo de lana, tarjetas de colores, marcadores, papelógrafo" maxlength="120"></div>
+    <div class="field"><label>Pasos de la dinámica</label><textarea id="p-dinamica-pasos" rows="3" placeholder="Ej: 1. Todos de pie en círculo. 2. El facilitador lanza el ovillo reteniendo un extremo... 3. Cada participante dice un derecho y pasa el ovillo... 4. Al final se observa la red formada y se reflexiona..."></textarea><div class="char-count" id="cc-p-dinamica-pasos">0 / 300</div></div>
+    <div class="field"><label>Link del recurso de la dinámica en Drive (opcional — imagen, ficha o video)</label><input type="url" id="p-dinamica-link" placeholder="https://drive.google.com/..."></div>
+
+    <div class="sec-div"><span>Consentimiento informado</span></div>
+    <div class="info-box ib-green">📄 La intervención debe ser ética. Antes de iniciar cualquier sesión, deben obtener el consentimiento informado de los participantes. Suban aquí el link del Drive con los documentos firmados.</div>
+    <div class="field"><label>Link de consentimientos firmados en Drive</label><input type="url" id="p-consentimiento" placeholder="https://drive.google.com/drive/folders/..."></div>
+    <div class="field"><label>¿Cómo obtuvieron el consentimiento de los participantes?</label><textarea id="p-consentimiento-desc" rows="2" placeholder="Ej: Se entregó el formulario físico al inicio de la primera sesión y se explicó oralmente el objetivo de la intervención antes de firmar..."></textarea><div class="char-count" id="cc-p-consentimiento-desc">0 / 220</div></div>
+
+    <div class="btn-row"><button class="btn btn-outline" onclick="goStep(2)">← Atrás</button><button class="btn btn-primary" onclick="goStep(4)">Siguiente → Registro de sesiones</button></div>
+  </div>
+</div>
+
+<!-- ══ PASO 4: SESIONES ══ -->
+<div id="page-s4" class="page">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:57%"></div></div><span class="prog-text">Paso 4 de 7</span></div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon ci-teal">📸</div><div><div class="card-title">Registro de sesiones realizadas</div><div class="card-sub">Documenten cada intervención con evidencia real</div></div></div>
+    <div class="info-box ib-teal">📅 Registren cada sesión que hayan realizado en la comunidad. Para cada sesión deben tener fotografías, lista de asistencia y diario de campo subidos a Drive. Mínimo 2 sesiones para completar la Parte 2.</div>
+
+    <div id="sessions-wrap"></div>
+    <button class="btn btn-outline" onclick="addSession()" style="margin-top:4px;font-size:0.8rem;padding:7px 14px;">+ Agregar sesión</button>
+
+    <div class="btn-row"><button class="btn btn-outline" onclick="goStep(3)">← Atrás</button><button class="btn btn-primary" onclick="goStep(5)">Siguiente → Activación del sistema</button></div>
+  </div>
+</div>
+
+<!-- ══ PASO 5: ACTIVACIÓN ══ -->
+<div id="page-s5" class="page">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:71%"></div></div><span class="prog-text">Paso 5 de 7</span></div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon ci-red">🏛️</div><div><div class="card-title">Activación del sistema institucional</div><div class="card-sub">¿Qué hicieron más allá de la charla? ¿Activaron rutas de protección?</div></div></div>
+    <div class="info-box ib-purple">🚨 Una intervención psicosocial real no termina con la charla. Si identificaron derechos vulnerados, tienen la responsabilidad de activar el sistema institucional: denunciar, derivar, orientar. Registren aquí qué hicieron.</div>
+
+    <div class="field"><label>¿Activaron alguna ruta institucional durante la intervención?</label>
+      <div class="tags-wrap" id="ruta-tags">
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Derivación al MIES</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Derivación al MSP / centro de salud</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Denuncia en Fiscalía</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Contacto con Defensoría del Pueblo</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Derivación a Casa de Acogida</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Activación DINAPEN</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Articulación con GAD municipal</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Orientación sobre Línea 1800</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">No fue necesario activar</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-blue')">Otra acción</div>
+      </div>
+    </div>
+
+    <div class="field"><label>Describe en detalle qué acciones tomaron para activar el sistema</label><textarea id="a-acciones" rows="3" placeholder="Ej: Durante la segunda sesión, una participante compartió que sufría violencia. La orientamos sobre la ruta de denuncia y la acompañamos al centro de salud del sector. Contactamos al trabajador social del subcentro que registró el caso y coordinó con el MIES..."></textarea><div class="char-count" id="cc-a-acciones">0 / 400</div></div>
+    <div class="field"><label>¿Qué respuesta obtuvieron del sistema institucional?</label><textarea id="a-respuesta" rows="2" placeholder="Ej: El MIES respondió en 3 días con una visita domiciliaria. El centro de salud registró el caso como violencia intrafamiliar y activó el protocolo interno..."></textarea><div class="char-count" id="cc-a-respuesta">0 / 300</div></div>
+    <div class="field"><label>¿Qué derechos fueron nombrados públicamente en sus sesiones?</label><textarea id="a-derechos-nombrados" rows="2" placeholder="Ej: En la sesión 1 nombramos explícitamente el derecho a vivir una vida libre de violencia (art. 66 Const.), el derecho a la salud y el derecho al acceso a la justicia. Entregamos tarjetas con los artículos escritos para que los participantes se los lleven..."></textarea><div class="char-count" id="cc-a-derechos-nombrados">0 / 300</div></div>
+    <div class="field"><label>¿Qué barreras encontraron al intentar activar el sistema?</label><textarea id="a-barreras" rows="2" placeholder="Ej: Al intentar derivar al MIES encontramos que el personal del sector estaba de turno fuera del horario de la sesión. Tuvimos que hacer seguimiento por teléfono al día siguiente..."></textarea><div class="char-count" id="cc-a-barreras">0 / 260</div></div>
+
+    <div class="btn-row"><button class="btn btn-outline" onclick="goStep(4)">← Atrás</button><button class="btn btn-primary" onclick="goStep(6)">Siguiente → Evaluación del impacto</button></div>
+  </div>
+</div>
+
+<!-- ══ PASO 6: EVALUACIÓN ══ -->
+<div id="page-s6" class="page">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:85%"></div></div><span class="prog-text">Paso 6 de 7</span></div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon ci-green">📊</div><div><div class="card-title">Evaluación del impacto</div><div class="card-sub">¿Qué cambió? ¿Cómo lo midieron? ¿Qué aprendieron?</div></div></div>
+    <div class="info-box ib-green">🌱 Esta sección evidencia que su intervención fue real y reflexionada. No basta con haber ido — deben mostrar qué cambió o qué movimiento se generó en la comunidad.</div>
+
+    <div class="field"><label>¿Qué cambios observaron en los participantes durante o después de las sesiones?</label><textarea id="e-cambios" rows="3" placeholder="Ej: Al inicio las participantes no sabían que podían denunciar sin necesidad de un abogado. Al finalizar la sesión 2, tres mujeres preguntaron activamente sobre la ruta de denuncia y una solicitó acompañamiento..."></textarea><div class="char-count" id="cc-e-cambios">0 / 380</div></div>
+    <div class="field"><label>¿Cómo midieron el impacto de su intervención?</label>
+      <div class="tags-wrap" id="medicion-tags">
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Encuesta antes y después</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Preguntas de cierre oral</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Lista de asistencia comparada</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Observación directa</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Testimonios de participantes</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Registro de preguntas del público</div>
+        <div class="tag-opt" onclick="selTag(this,'sel-teal')">Seguimiento posterior</div>
+      </div>
+    </div>
+    <div class="field"><label>Resultados concretos de esa medición</label><textarea id="e-resultados" rows="2" placeholder="Ej: En la encuesta de cierre el 80% de participantes respondió correctamente qué es el derecho a la integridad. Al inicio solo el 30% lo sabía..."></textarea><div class="char-count" id="cc-e-resultados">0 / 280</div></div>
+    <div class="field"><label>¿Qué funcionó bien en su intervención?</label><textarea id="e-fortalezas" rows="2" placeholder="Ej: La dinámica de la telaraña generó mucha participación. La comunidad se mostró muy receptiva y agradecida por la información sobre rutas de denuncia..."></textarea><div class="char-count" id="cc-e-fortalezas">0 / 260</div></div>
+    <div class="field"><label>¿Qué mejorarían si hicieran otra intervención similar?</label><textarea id="e-mejoras" rows="2" placeholder="Ej: Mejoraríamos el manejo del tiempo — la primera sesión se extendió más de lo planificado. También incluiríamos material impreso para los participantes..."></textarea><div class="char-count" id="cc-e-mejoras">0 / 260</div></div>
+    <div class="field"><label>Calificación del grupo sobre su propia intervención</label>
+      <div class="stars-wrap" id="stars-wrap">
+        <span class="star" onclick="rateStar(1)">★</span>
+        <span class="star" onclick="rateStar(2)">★</span>
+        <span class="star" onclick="rateStar(3)">★</span>
+        <span class="star" onclick="rateStar(4)">★</span>
+        <span class="star" onclick="rateStar(5)">★</span>
+      </div>
+      <div class="field-hint" id="star-label">Haz clic para autocalificar</div>
+    </div>
+    <div class="field"><label>Reflexión grupal final: ¿qué aprendieron de esta experiencia como futuros psicólogos?</label><textarea id="e-reflexion" rows="3" placeholder="Ej: Aprendimos que la intervención psicosocial real es mucho más compleja que lo que se ve en el aula. La comunidad tiene sus propios tiempos, sus propios miedos y sus propias fortalezas que debemos respetar..."></textarea><div class="char-count" id="cc-e-reflexion">0 / 380</div></div>
+
+    <div class="btn-row"><button class="btn btn-outline" onclick="goStep(5)">← Atrás</button><button class="btn btn-primary" onclick="goStep(7)">Siguiente → Autoevaluación individual</button></div>
+  </div>
+</div>
+
+<!-- ══ PASO 7: AUTOEVALUACIÓN ══ -->
+<div id="page-s7" class="page">
+  <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" style="width:100%"></div></div><span class="prog-text">Paso 7 de 7 — ¡Último paso!</span></div>
+  <div class="card">
+    <div class="card-header"><div class="card-icon ci-purple">✍️</div><div><div class="card-title">Autoevaluación individual de participación</div><div class="card-sub">Cada integrante describe su rol específico en la intervención</div></div></div>
+    <div class="info-box ib-purple">👤 Para garantizar que todos participaron activamente, cada integrante debe escribir en este espacio su contribución real y concreta al proyecto. No vale escribir "apoyé en todo" — deben ser específicos sobre qué hicieron, en qué sesión y cómo.</div>
+
+    <div id="autoevaluacion-wrap"></div>
+
+    <div class="btn-row"><button class="btn btn-outline" onclick="goStep(6)">← Atrás</button><button class="btn btn-success" onclick="generarResumen()">Ver reporte completo ✓</button></div>
+  </div>
+</div>
+
+<!-- ══ RESUMEN ══ -->
+<div id="page-resumen" class="page">
+  <div class="res-header">
+    <h2>✅ Reporte Parte 2 completado</h2>
+    <p id="res-grupo-header">Grupo de intervención</p>
+    <p id="res-comunidad-header" style="font-size:0.8rem;color:rgba(255,255,255,0.6);margin-top:3px;"></p>
+  </div>
+  <div class="card" style="text-align:center;padding:1.5rem;">
+    <div style="font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--accent);" id="res-score">0</div>
+    <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">secciones completadas · <span id="res-score-label"></span></div>
+  </div>
+  <div id="resumen-body"></div>
+  <div class="card" style="margin-top:1.5rem;">
+    <div class="card-header"><div class="card-icon ci-teal">📤</div><div><div class="card-title">Exportar y entregar</div><div class="card-sub">Generen el PDF y súbanlo a la plataforma del curso</div></div></div>
+    <div class="info-box ib-teal">Haz clic en <strong>Exportar PDF</strong>. Se abrirá una nueva pestaña con el reporte completo. Usen <strong>Ctrl+P → Guardar como PDF</strong> y suban el archivo a la tarea de la plataforma virtual.</div>
+    <div class="btn-row" style="justify-content:flex-start;flex-wrap:wrap;">
+      <button class="btn btn-success" onclick="exportarPDF()">📄 Exportar PDF</button>
+      <button class="btn btn-outline" onclick="copiarTexto()">📋 Copiar texto</button>
+      <button class="btn btn-primary" onclick="resetApp()">↺ Nuevo reporte</button>
+    </div>
+  </div>
+</div>
+
+<footer>Modelos y Técnicas de Intervención Psicosocial · Proyecto Parte 2 · Msc. Bryan Palma · UPS 2026</footer>
+
+<script>
+// ── NAV ──
+function startApp(){
+  document.getElementById('page-home').classList.remove('active');
+  document.getElementById('stepper').style.display='flex';
+  goStep(1);
+  initMembers();
+  initDerechos();
+  initSessions();
+}
+function goStep(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-s'+n);
+  if(pg){pg.classList.add('active');}
+  updateStepper(n);
+  if(n===7) buildAutoevaluacion();
+  window.scrollTo(0,0);
+}
+function updateStepper(cur){
+  for(let i=1;i<=7;i++){
+    document.getElementById('sc-'+i).className='step-circle'+(i<cur?' done':i===cur?' active':'');
+    document.getElementById('sl-'+i).className='step-label'+(i<cur?' done':i===cur?' active':'');
+    if(i<7) document.getElementById('sline-'+i).className='step-line'+(i<cur?' done':'');
+  }
+}
+
+// ── TAGS ──
+function selTag(el,cls){
+  el.classList.contains('selected')
+    ?(el.classList.remove('selected',cls))
+    :(el.classList.add('selected',cls));
+}
+function getTags(groupId){
+  return[...document.querySelectorAll('#'+groupId+' .tag-opt.selected')].map(t=>t.textContent.trim()).join(', ')||'—';
+}
+function getTagsClass(cls){
+  return[...document.querySelectorAll('.'+cls+'.selected')].map(t=>t.textContent.trim()).join(', ')||'—';
+}
+
+// ── CHAR COUNTERS ──
+function addCC(id,max){
+  const el=document.getElementById(id);
+  const cc=document.getElementById('cc-'+id);
+  if(el&&cc) el.addEventListener('input',()=>{cc.textContent=el.value.length+' / '+max;cc.style.color=el.value.length>max*0.9?'var(--accent3)':'var(--muted)';});
+}
+['p-objetivo,220','p-slides-desc,300','p-dinamica-pasos,300','p-consentimiento-desc,220','a-acciones,400','a-respuesta,300','a-derechos-nombrados,300','a-barreras,260','e-cambios,380','e-resultados,280','e-fortalezas,260','e-mejoras,260','e-reflexion,380'].forEach(s=>{const[id,max]=s.split(',');addCC(id,parseInt(max));});
+
+// ── MEMBERS ──
+let memberCount=0;
+function initMembers(){
+  const w=document.getElementById('members-wrap');w.innerHTML='';memberCount=0;
+  addMember();addMember();addMember();
+}
+function addMember(){
+  if(memberCount>=6) return;
+  memberCount++;
+  const i=memberCount;
+  const div=document.createElement('div');
+  div.className='member-row';
+  div.id='member-'+i;
+  div.innerHTML=`<div class="member-num">Integrante ${i}</div>
+    <div class="field-row">
+      <div class="field"><label>Nombre completo</label><input type="text" id="m-nombre-${i}" placeholder="Nombre y apellido completo" maxlength="80"></div>
+      <div class="field"><label>Rol principal en el grupo</label><input type="text" id="m-rol-${i}" placeholder="Ej: Facilitadora, Coordinadora, Relatora..." maxlength="60"></div>
+    </div>`;
+  document.getElementById('members-wrap').appendChild(div);
+}
+
+// ── DERECHOS BLOCKS ──
+let derechoCount=0;
+function initDerechos(){const w=document.getElementById('derechos-wrap');w.innerHTML='';derechoCount=0;addDerecho();addDerecho();}
+function addDerecho(){
+  derechoCount++;
+  const i=derechoCount;
+  const div=document.createElement('div');
+  div.className='derecho-row';
+  div.innerHTML=`<div class="derecho-idx">Derecho ${i}</div>
+    <div class="field"><label>Nombre del derecho vulnerado</label><input type="text" id="dr-nombre-${i}" placeholder="Ej: Derecho a la salud mental — 2ª generación" maxlength="100"></div>
+    <div class="field"><label>Evidencia encontrada en campo</label><textarea id="dr-evidencia-${i}" rows="2" placeholder="Ej: Durante el recorrido identificamos que 7 de cada 10 mujeres entrevistadas desconocían que podían acceder a atención psicológica gratuita en el subcentro de salud del sector..."></textarea></div>
+    <div class="field"><label>Artículo o ley que lo respalda</label><input type="text" id="dr-ley-${i}" placeholder="Ej: Art. 32 Constitución / Ley de Salud Mental 2023 / Convenio CEDAW art. 12" maxlength="120"></div>
+    <div class="field"><label>¿Cómo lo abordarán en sus sesiones?</label><textarea id="dr-abordaje-${i}" rows="2" placeholder="Ej: Dedicaremos la sesión 2 íntegramente a explicar este derecho, mostrar la ruta de acceso y entregar tarjetas con el número del MSP..."></textarea></div>`;
+  document.getElementById('derechos-wrap').appendChild(div);
+}
+
+// ── SESSIONS ──
+let sessionCount=0;
+function initSessions(){const w=document.getElementById('sessions-wrap');w.innerHTML='';sessionCount=0;addSession();addSession();}
+function addSession(){
+  sessionCount++;
+  const i=sessionCount;
+  const div=document.createElement('div');
+  div.className='session-block';
+  div.innerHTML=`<div class="session-header"><span class="session-num">Sesión ${i}</span></div>
+    <div class="field-row">
+      <div class="field"><label>Fecha de la sesión</label><input type="date" id="ses-fecha-${i}"></div>
+      <div class="field"><label>Número de participantes asistentes</label><input type="number" id="ses-num-${i}" placeholder="Ej: 18" min="1" max="200"></div>
+    </div>
+    <div class="field"><label>Lugar exacto</label><input type="text" id="ses-lugar-${i}" placeholder="Ej: Casa comunal del Barrio Bastión Popular Bloque 6" maxlength="100"></div>
+    <div class="field"><label>Temas abordados en esta sesión</label><textarea id="ses-temas-${i}" rows="2" placeholder="Ej: Se abordó el derecho a la integridad personal, tipos de violencia y la ruta de denuncia ante la Fiscalía..."></textarea></div>
+    <div class="field"><label>Descripción de lo que realizaron</label><textarea id="ses-desc-${i}" rows="3" placeholder="Ej: Iniciamos con la dinámica 'El semáforo', luego presentamos las diapositivas sobre derechos de la mujer. Al cierre realizamos preguntas abiertas y entregamos tarjetas informativas con los números de emergencia..."></textarea></div>
+    <div class="field"><label>Logros de la sesión</label><textarea id="ses-logros-${i}" rows="2" placeholder="Ej: Las participantes identificaron correctamente los tipos de violencia. Tres mujeres preguntaron activamente sobre la ruta de denuncia..."></textarea></div>
+    <div class="field"><label>Dificultades encontradas</label><textarea id="ses-dificultades-${i}" rows="2" placeholder="Ej: El espacio era pequeño para la cantidad de participantes. Algunos niños interrumpieron la sesión..."></textarea></div>
+    <div class="field"><label>Link de fotografías de la sesión en Drive</label><input type="url" id="ses-fotos-${i}" placeholder="https://drive.google.com/drive/folders/..."></div>
+    <div class="field"><label>Link de lista de asistencia firmada en Drive</label><input type="url" id="ses-asistencia-${i}" placeholder="https://drive.google.com/..."></div>
+    <div class="field"><label>Extracto del diario de campo (escribe aquí un párrafo del diario)</label><textarea id="ses-diario-${i}" rows="3" placeholder="Ej: Al llegar al sector notamos que el espacio estaba lleno de curiosidad pero también de desconfianza. La primera en hablar fue Doña Carmen, 52 años, quien compartió su historia sin que nadie se lo pidiera. Fue el momento más significativo de la tarde..."></textarea></div>`;
+  document.getElementById('sessions-wrap').appendChild(div);
+}
+
+// ── AUTOEVALUACIÓN ──
+function buildAutoevaluacion(){
+  const w=document.getElementById('autoevaluacion-wrap');
+  w.innerHTML='';
+  for(let i=1;i<=memberCount;i++){
+    const nombre=document.getElementById('m-nombre-'+i)?.value||'Integrante '+i;
+    const div=document.createElement('div');
+    div.className='session-block';
+    div.innerHTML=`<div class="session-num">${nombre}</div>
+      <div class="field" style="margin-top:0.75rem;"><label>¿Cuál fue tu rol específico en la intervención?</label><textarea id="ae-rol-${i}" rows="2" placeholder="Ej: Fui la facilitadora principal de la sesión 1. Me encargué de diseñar las diapositivas y conducir la dinámica de apertura..."></textarea></div>
+      <div class="field"><label>¿En qué sesiones participaste y qué hiciste en cada una?</label><textarea id="ae-sesiones-${i}" rows="2" placeholder="Ej: Sesión 1: presentación de derechos. Sesión 2: coordiné la derivación al centro de salud y acompañé a la participante..."></textarea></div>
+      <div class="field"><label>¿Qué fue lo más difícil y lo más significativo para ti de esta experiencia?</label><textarea id="ae-reflexion-${i}" rows="2" placeholder="Ej: Lo más difícil fue manejar la emoción cuando una participante compartió su historia. Lo más significativo fue ver que al final de la sesión las mujeres se fueron con información que antes no tenían..."></textarea></div>`;
+    w.appendChild(div);
+  }
+}
+
+// ── STARS ──
+let starRating=0;
+const starLabels=['','Muy por debajo de lo esperado','Por debajo de lo esperado','Aceptable','Buena intervención','Excelente intervención'];
+function rateStar(n){
+  starRating=n;
+  document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('lit',i<n));
+  document.getElementById('star-label').textContent=starLabels[n]+' ('+n+'/5)';
+}
+
+// ── HELPERS ──
+function v(id){return(document.getElementById(id)?.value||'').trim()||'—';}
+function vUrl(id){const val=(document.getElementById(id)?.value||'').trim();return val?`<a href="${val}" target="_blank">${val}</a>`:' —';}
+
+// ── COLLECT ──
+function collectData(){
+  const members=[];
+  for(let i=1;i<=memberCount;i++){
+    members.push({nombre:v('m-nombre-'+i),rol:v('m-rol-'+i)});
+  }
+  const derechos=[];
+  for(let i=1;i<=derechoCount;i++){
+    derechos.push({nombre:v('dr-nombre-'+i),evidencia:v('dr-evidencia-'+i),ley:v('dr-ley-'+i),abordaje:v('dr-abordaje-'+i)});
+  }
+  const sessions=[];
+  for(let i=1;i<=sessionCount;i++){
+    sessions.push({fecha:v('ses-fecha-'+i),num:v('ses-num-'+i),lugar:v('ses-lugar-'+i),temas:v('ses-temas-'+i),desc:v('ses-desc-'+i),logros:v('ses-logros-'+i),dificultades:v('ses-dificultades-'+i),fotos:v('ses-fotos-'+i),asistencia:v('ses-asistencia-'+i),diario:v('ses-diario-'+i)});
+  }
+  const autoevaluaciones=[];
+  for(let i=1;i<=memberCount;i++){
+    autoevaluaciones.push({nombre:v('m-nombre-'+i),rol:v('ae-rol-'+i),sesiones:v('ae-sesiones-'+i),reflexion:v('ae-reflexion-'+i)});
+  }
+  return {
+    grupo:v('g-numero'),modelo:v('g-modelo'),comunidad:v('g-comunidad'),members,
+    derechosSeleccionados:getTagsClass('selected'),derechos,
+    tema:v('p-tema'),poblacion:v('p-poblacion'),participantes:v('p-participantes'),duracion:v('p-duracion'),
+    objetivo:v('p-objetivo'),metodologia:getTags('metodologia-tags'),
+    slides:v('p-slides'),slidesDesc:v('p-slides-desc'),
+    dinamicaNombre:v('p-dinamica-nombre'),dinamicaObjetivo:v('p-dinamica-objetivo'),
+    dinamicaMateriales:v('p-dinamica-materiales'),dinamicaPasos:v('p-dinamica-pasos'),
+    dinamicaLink:v('p-dinamica-link'),consentimiento:v('p-consentimiento'),consentimientoDesc:v('p-consentimiento-desc'),
+    sessions,rutasActivadas:getTags('ruta-tags'),
+    acciones:v('a-acciones'),respuestaInstitucional:v('a-respuesta'),
+    derechosNombrados:v('a-derechos-nombrados'),barrerasSistema:v('a-barreras'),
+    cambios:v('e-cambios'),medicion:getTags('medicion-tags'),resultados:v('e-resultados'),
+    fortalezas:v('e-fortalezas'),mejoras:v('e-mejoras'),
+    calificacion:starRating?'★'.repeat(starRating)+' ('+starRating+'/5 — '+starLabels[starRating]+')':'—',
+    reflexion:v('e-reflexion'),autoevaluaciones,
+    fecha:new Date().toLocaleDateString('es-EC',{year:'numeric',month:'long',day:'numeric'})
+  };
+}
+
+// ── RESUMEN ──
+function generarResumen(){
+  const d=collectData();
+  const checks=[d.grupo,d.comunidad,d.tema,d.objetivo,d.acciones,d.cambios,d.reflexion];
+  const filled=checks.filter(f=>f!=='—'&&f.length>3).length;
+  document.getElementById('res-score').textContent=filled;
+  const msgs=['Incompleto — completa más secciones','En progreso','Sólido — buen trabajo','Muy completo','Reporte excelente 🏆'];
+  document.getElementById('res-score-label').textContent=msgs[Math.min(Math.floor(filled/2),4)];
+  document.getElementById('res-grupo-header').textContent=d.grupo!=='—'?d.grupo+' — Proyecto Parte 2':'Proyecto Parte 2';
+  document.getElementById('res-comunidad-header').textContent=d.comunidad!=='—'?'Comunidad: '+d.comunidad:'';
+
+  let html='';
+  html+=`<div class="res-grid">
+    <div class="res-item"><div class="rl">Grupo</div><div class="rv">${d.grupo}</div></div>
+    <div class="res-item"><div class="rl">Comunidad</div><div class="rv">${d.comunidad}</div></div>
+    <div class="res-item"><div class="rl">Modelo asignado</div><div class="rv">${d.modelo}</div></div>
+    <div class="res-item"><div class="rl">Integrantes</div><div class="rv">${d.members.map(m=>m.nombre).filter(n=>n!=='—').join(' · ')}</div></div>
+  </div>`;
+
+  const rf=(label,val)=>val&&val!=='—'?`<div class="res-full"><div class="rl">${label}</div><div class="rv">${val}</div></div>`:'';
+  html+=rf('⚖️ Derechos vulnerados identificados',d.derechosSeleccionados);
+  d.derechos.forEach((dr,i)=>{
+    html+=`<div class="res-full"><div class="rl">Derecho ${i+1}: ${dr.nombre}</div><div class="rv"><strong>Evidencia:</strong> ${dr.evidencia}<br><strong>Respaldo legal:</strong> ${dr.ley}<br><strong>Cómo se abordará:</strong> ${dr.abordaje}</div></div>`;
+  });
+  html+=rf('🎯 Tema de intervención',d.tema);
+  html+=rf('👥 Población objetivo',d.poblacion);
+  html+=rf('📊 Participantes / Duración',d.participantes+' · '+d.duracion);
+  html+=rf('🎯 Objetivo general',d.objetivo);
+  html+=rf('🔧 Metodología',d.metodologia);
+  html+=rf('📊 Link diapositivas',d.slides);
+  html+=rf('📋 Estructura de la presentación',d.slidesDesc);
+  html+=rf('🎮 Dinámica: '+d.dinamicaNombre,'Objetivo: '+d.dinamicaObjetivo+'\nMateriales: '+d.dinamicaMateriales+'\nPasos: '+d.dinamicaPasos);
+  html+=rf('📄 Consentimientos (Drive)',d.consentimiento);
+  html+=rf('🖊️ Proceso de consentimiento',d.consentimientoDesc);
+  d.sessions.forEach((s,i)=>{
+    html+=`<div class="res-full"><div class="rl">📅 Sesión ${i+1} — ${s.fecha} · ${s.num} participantes</div><div class="rv"><strong>Lugar:</strong> ${s.lugar}<br><strong>Temas:</strong> ${s.temas}<br><strong>Descripción:</strong> ${s.desc}<br><strong>Logros:</strong> ${s.logros}<br><strong>Dificultades:</strong> ${s.dificultades}<br><strong>Fotos:</strong> ${s.fotos}<br><strong>Asistencia:</strong> ${s.asistencia}<br><strong>Diario:</strong> ${s.diario}</div></div>`;
+  });
+  html+=rf('🏛️ Rutas institucionales activadas',d.rutasActivadas);
+  html+=rf('📋 Acciones para activar el sistema',d.acciones);
+  html+=rf('📬 Respuesta institucional obtenida',d.respuestaInstitucional);
+  html+=rf('📢 Derechos nombrados públicamente',d.derechosNombrados);
+  html+=rf('🚧 Barreras al activar el sistema',d.barrerasSistema);
+  html+=rf('🌱 Cambios observados',d.cambios);
+  html+=rf('📈 Método de medición',d.medicion);
+  html+=rf('📊 Resultados de la medición',d.resultados);
+  html+=rf('💪 Fortalezas de la intervención',d.fortalezas);
+  html+=rf('💡 Mejoras para el futuro',d.mejoras);
+  html+=rf('⭐ Autocalificación grupal',d.calificacion);
+  html+=rf('🎓 Reflexión grupal final',d.reflexion);
+  d.autoevaluaciones.forEach(ae=>{
+    html+=`<div class="res-full"><div class="rl">✍️ Autoevaluación — ${ae.nombre}</div><div class="rv"><strong>Rol:</strong> ${ae.rol}<br><strong>Participación por sesión:</strong> ${ae.sesiones}<br><strong>Reflexión personal:</strong> ${ae.reflexion}</div></div>`;
+  });
+
+  document.getElementById('resumen-body').innerHTML=html;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-resumen').classList.add('active');
+  updateStepper(8);
+  window.scrollTo(0,0);
+}
+
+// ── EXPORT PDF ──
+function exportarPDF(){
+  const d=collectData();
+  function row(label,val){
+    if(!val||val==='—') return '';
+    return `<div class="row"><div class="rl">${label}</div><div class="rv">${val.replace(/\n/g,'<br>')}</div></div>`;
+  }
+  let sessionsHTML='';
+  d.sessions.forEach((s,i)=>{
+    sessionsHTML+=`<div class="sec-title">Sesión ${i+1}</div>
+      ${row('Fecha',s.fecha)}${row('Participantes',s.num)}${row('Lugar',s.lugar)}
+      ${row('Temas',s.temas)}${row('Descripción',s.desc)}${row('Logros',s.logros)}
+      ${row('Dificultades',s.dificultades)}${row('Fotos (Drive)',s.fotos)}
+      ${row('Asistencia (Drive)',s.asistencia)}${row('Diario de campo',s.diario)}`;
+  });
+  let derechosHTML='';
+  d.derechos.forEach((dr,i)=>{
+    derechosHTML+=`<div class="sec-title">Derecho ${i+1}</div>
+      ${row('Derecho',dr.nombre)}${row('Evidencia de campo',dr.evidencia)}
+      ${row('Respaldo legal',dr.ley)}${row('Cómo se abordará',dr.abordaje)}`;
+  });
+  let autoHTML='';
+  d.autoevaluaciones.forEach(ae=>{
+    autoHTML+=`<div class="sec-title">${ae.nombre}</div>
+      ${row('Rol específico',ae.rol)}${row('Participación por sesión',ae.sesiones)}${row('Reflexión personal',ae.reflexion)}`;
+  });
+  const miembros=d.members.map((m,i)=>`<tr><td>${i+1}</td><td>${m.nombre}</td><td>${m.rol}</td></tr>`).join('');
+
+  const html=`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<title>Proyecto Parte 2 — ${d.grupo} — ${d.comunidad}</title>
+<style>
+@page{margin:2cm 2.2cm;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Arial,sans-serif;font-size:10.5pt;color:#1a1a2e;background:white;line-height:1.5;}
+.cover{page-break-after:always;padding:2cm 0;text-align:center;}
+.cover-logo{font-size:10pt;color:#666;margin-bottom:0.3cm;text-transform:uppercase;letter-spacing:0.06em;}
+.cover-block{background:linear-gradient(135deg,#5B8CFF,#00D4AA);padding:1cm 1.5cm;border-radius:10px;margin:0 auto 1cm;max-width:14cm;}
+.cover-sup{font-size:9pt;color:rgba(255,255,255,0.75);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.3cm;}
+.cover-title{font-size:17pt;font-weight:bold;color:white;line-height:1.2;margin-bottom:0.3cm;}
+.cover-sub{font-size:11pt;color:rgba(255,255,255,0.85);font-style:italic;}
+.cover-meta td{padding:4px 14px;font-size:10pt;}
+.ml{color:#888;font-weight:bold;text-align:right;}
+.mr{color:#1a1a2e;}
+.cover-footer{margin-top:1cm;font-size:8.5pt;color:#aaa;}
+.members-table{width:100%;border-collapse:collapse;margin-bottom:0.5cm;}
+.members-table th{background:#5B8CFF;color:white;padding:5px 10px;font-size:9.5pt;text-align:left;}
+.members-table td{padding:5px 10px;font-size:9.5pt;border-bottom:1px solid #e8e8ef;}
+.sec-title{background:#5B8CFF;color:white;padding:4px 10px;font-size:9.5pt;font-weight:bold;text-transform:uppercase;letter-spacing:0.06em;border-radius:4px;margin:0.8cm 0 0.3cm;}
+.section-title{background:#1a1a2e;color:white;padding:5px 12px;font-size:10pt;font-weight:bold;text-transform:uppercase;letter-spacing:0.07em;border-radius:5px;margin:1cm 0 0.4cm;}
+.row{display:flex;gap:0;margin-bottom:5px;border:1px solid #e8e8ef;border-radius:5px;overflow:hidden;}
+.rl{background:#f4f4f9;color:#5a5a8a;font-weight:bold;font-size:8.5pt;text-transform:uppercase;letter-spacing:0.04em;padding:5px 9px;min-width:5cm;max-width:5cm;display:flex;align-items:flex-start;border-right:1px solid #e8e8ef;}
+.rv{padding:5px 9px;font-size:9.5pt;color:#1a1a2e;flex:1;white-space:pre-wrap;word-break:break-word;}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}.cover{page-break-after:always;}}
+</style></head><body>
+<div class="cover">
+  <div class="cover-logo">Universidad Politécnica Salesiana · Campus María Auxiliadora · Guayaquil</div>
+  <div class="cover-block">
+    <div class="cover-sup">Proyecto Grupal — Parte 2</div>
+    <div class="cover-title">Registro de Intervención Psicosocial Comunitaria</div>
+    <div class="cover-sub">${d.comunidad!=='—'?d.comunidad:'Comunidad'}</div>
+  </div>
+  <table style="margin:0 auto;border-collapse:collapse;">
+    <tr><td class="ml">Grupo:</td><td class="mr"><strong>${d.grupo}</strong></td></tr>
+    <tr><td class="ml">Modelo asignado:</td><td class="mr">${d.modelo}</td></tr>
+    <tr><td class="ml">Materia:</td><td class="mr">Modelos y Técnicas de Intervención Psicosocial</td></tr>
+    <tr><td class="ml">Docente:</td><td class="mr">Msc. Bryan Carlos Palma Díaz</td></tr>
+    <tr><td class="ml">Fecha:</td><td class="mr">${d.fecha}</td></tr>
+  </table>
+  <br>
+  <table class="members-table">
+    <thead><tr><th>#</th><th>Nombre completo</th><th>Rol en el grupo</th></tr></thead>
+    <tbody>${miembros}</tbody>
+  </table>
+  <div class="cover-footer">Documento generado desde PsicoInterviene Parte 2 · UPS 2026</div>
+</div>
+
+<div class="section-title">1. Derechos Identificados en la Comunidad</div>
+${row('Derechos seleccionados',d.derechosSeleccionados)}
+${derechosHTML}
+
+<div class="section-title">2. Plan de Intervención / Psicoeducación</div>
+${row('Tema central',d.tema)}${row('Población objetivo',d.poblacion)}
+${row('Participantes estimados',d.participantes)}${row('Duración por sesión',d.duracion)}
+${row('Objetivo general',d.objetivo)}${row('Metodología',d.metodologia)}
+${row('Link de diapositivas',d.slides)}${row('Estructura de la presentación',d.slidesDesc)}
+${row('Dinámica — nombre',d.dinamicaNombre)}${row('Objetivo de la dinámica',d.dinamicaObjetivo)}
+${row('Materiales',d.dinamicaMateriales)}${row('Pasos de la dinámica',d.dinamicaPasos)}
+${row('Recurso dinámica (Drive)',d.dinamicaLink)}
+${row('Consentimientos (Drive)',d.consentimiento)}${row('Proceso de consentimiento',d.consentimientoDesc)}
+
+<div class="section-title">3. Registro de Sesiones Realizadas</div>
+${sessionsHTML}
+
+<div class="section-title">4. Activación del Sistema Institucional</div>
+${row('Rutas activadas',d.rutasActivadas)}${row('Acciones tomadas',d.acciones)}
+${row('Respuesta institucional',d.respuestaInstitucional)}
+${row('Derechos nombrados públicamente',d.derechosNombrados)}
+${row('Barreras encontradas',d.barrerasSistema)}
+
+<div class="section-title">5. Evaluación del Impacto</div>
+${row('Cambios observados',d.cambios)}${row('Método de medición',d.medicion)}
+${row('Resultados',d.resultados)}${row('Fortalezas',d.fortalezas)}
+${row('Mejoras para el futuro',d.mejoras)}
+${row('Autocalificación grupal',d.calificacion)}${row('Reflexión grupal final',d.reflexion)}
+
+<div class="section-title">6. Autoevaluación Individual de Participación</div>
+${autoHTML}
+
+</body></html>`;
+
+  const win=window.open('','_blank');
+  win.document.write(html);
+  win.document.close();
+  setTimeout(()=>win.print(),600);
+}
+
+function copiarTexto(){
+  const d=collectData();
+  let txt=`PROYECTO PARTE 2 — INTERVENCIÓN PSICOSOCIAL\n${'='.repeat(50)}\nGrupo: ${d.grupo}\nComunidad: ${d.comunidad}\nModelo: ${d.modelo}\nFecha: ${d.fecha}\n\nINTEGRANTES:\n${d.members.map(m=>m.nombre+' — '+m.rol).join('\n')}\n\nDERECHOS IDENTIFICADOS:\n${d.derechosSeleccionados}\n\nTEMA: ${d.tema}\nOBJETIVO: ${d.objetivo}\nMETODOLOGÍA: ${d.metodologia}\n\nRUTAS ACTIVADAS: ${d.rutasActivadas}\nCAMBIOS OBSERVADOS: ${d.cambios}\nREFLEXIÓN GRUPAL: ${d.reflexion}`;
+  navigator.clipboard.writeText(txt).then(()=>alert('✅ Texto copiado al portapapeles'));
+}
+
+function resetApp(){
+  if(!confirm('¿Iniciar un nuevo reporte? Se perderán todos los datos.')) return;
+  location.reload();
+}
+</script>
+</body>
+</html>
